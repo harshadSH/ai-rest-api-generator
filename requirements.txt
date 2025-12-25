@@ -1,0 +1,9 @@
+streamlit
+django
+djangorestframework
+langchain
+langchain-openai
+langchain-groq
+jsonschema
+python-dotenv
+pydantic

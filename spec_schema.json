@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Minimal Django Backend Generator Spec",
+  "type": "object",
+
+  "required": [
+    "project_name",
+    "database",
+    "auth",
+    "apps",
+    "api_config"
+  ],
+
+  "properties": {
+    "project_name": {
+      "type": "string"
+    },
+
+    "database": {
+      "type": "object",
+      "required": ["engine", "name"],
+      "properties": {
+        "engine": {
+          "type": "string",
+          "enum": ["sqlite", "postgresql"]
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+
+    "auth": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["jwt", "session"]
+        }
+      }
+    },
+
+    "apps": {
+      "type": "object",
+      "required": ["core"],
+      "properties": {
+        "core": {
+          "type": "object",
+          "required": ["models", "apis"],
+          "properties": {
+            "models": {
+              "type": "object",
+              "patternProperties": {
+                "^[A-Z][a-zA-Z0-9]*$": {
+                  "type": "object",
+                  "required": ["fields"],
+                  "properties": {
+                    "fields": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^[a-z_][a-z0-9_]*$": {
+                          "type": "object",
+                          "required": ["type"],
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "CharField",
+                                "TextField",
+                                "EmailField",
+                                "IntegerField",
+                                "BooleanField",
+                                "DateField",
+                                "DateTimeField",
+                                "ForeignKey"
+                              ]
+                            },
+                            "to": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+
+            "apis": {
+              "type": "object",
+              "patternProperties": {
+                "^[A-Z][a-zA-Z0-9]*$": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": ["list", "create", "retrieve", "update", "delete"]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "api_config": {
+      "type": "object",
+      "required": ["base_url"],
+      "properties": {
+        "base_url": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
