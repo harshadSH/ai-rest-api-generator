@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.env
+
+# Streamlit
+.streamlit/
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+
+# Runs / Generated projects
+runs/
+projects/
